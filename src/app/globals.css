@@ -1,0 +1,92 @@
+/*
+ * 🎨 ESTILOS GLOBALES
+ * Con Tailwind v4 la configuración del "tema" (colores, fuentes) se escribe aquí
+ * mismo con @theme. Cada variable --color-xxx crea clases como bg-xxx, text-xxx,
+ * border-xxx. Ejemplo: --color-verde → "text-verde", "bg-verde", "border-verde".
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Paleta: oscuro con verde césped. Sin rojo. */
+  --color-fondo: #050b08;
+  --color-fondo-2: #08120d;
+  --color-tarjeta: #0c1812;
+  --color-borde: rgb(255 255 255 / 0.07);
+  --color-verde: #2ee67f;
+  --color-verde-2: #17b45f;
+  --color-verde-oscuro: #0b5c33;
+  --color-texto: #eef5f0;
+  --color-suave: #93a89d;
+  --color-ambar: #f5b942;
+
+  /* Las fuentes vienen de next/font (ver layout.js), que crea estas variables CSS */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-pixel: var(--font-pixel), monospace;
+}
+
+html {
+  background: var(--color-fondo);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-verde);
+  color: var(--color-fondo);
+}
+
+/* Barra de scroll personalizada */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-fondo); }
+::-webkit-scrollbar-thumb { background: #1a2e23; border-radius: 99px; border: 2px solid var(--color-fondo); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-verde-oscuro); }
+
+/* Lenis (scroll suave) recomienda estas reglas */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Ruido sutil encima de todo: le da textura "premium" al fondo oscuro */
+.ruido::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Texto con degradado verde */
+.texto-degradado {
+  background: linear-gradient(100deg, #ffffff 0%, var(--color-verde) 55%, var(--color-verde-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rayas verticales verde/blanco tipo camiseta (se usan como detalle decorativo) */
+.rayas {
+  background: repeating-linear-gradient(90deg, var(--color-verde-2) 0 14px, #e9f5ee 14px 28px);
+}
+
+/* Para el juego: que los píxeles se vean nítidos al agrandar el canvas */
+.pixelado {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Respeta a quien tiene activado "reducir movimiento" en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

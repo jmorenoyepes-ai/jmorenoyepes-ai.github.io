@@ -1,0 +1,25 @@
+# Dependencias (se reinstalan con npm install, nunca se suben)
+node_modules/
+
+# Archivos que genera Next.js al compilar
+.next/
+out/
+
+# Variables de entorno con claves (solo se sube el .env.example)
+.env
+.env.local
+.env*.local
+
+# ⚠️ Material personal: fotos originales, hoja de vida (tiene cédula y dirección)
+# NO se publica en GitHub.
+recursos/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Notas internas de planeación y archivo autogenerado por next dev
+PLAN-PORTAFOLIO.md
+AGENTS.md
+CLAUDE.md

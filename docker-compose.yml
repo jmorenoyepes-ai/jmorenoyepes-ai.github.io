@@ -1,0 +1,46 @@
+# =====================================================================
+# 🐳 DOCKER COMPOSE
+# =====================================================================
+# Define los "servicios" (contenedores) del proyecto:
+#
+#   web → versión de PRODUCCIÓN (Nginx). Es como se verá publicada.
+#         Comando:  docker compose up --build web
+#         Abrir:    http://localhost:8080
+#
+#   dev → versión de DESARROLLO con hot reload (cambias código y se ve al instante).
+#         Está en el "profile" dev, así que solo arranca si lo pides:
+#         Comando:  docker compose --profile dev up --build
+#         Abrir:    http://localhost:3000
+# =====================================================================
+
+services:
+  web:
+    build:
+      context: .
+      target: runner # usa la última etapa del Dockerfile (Nginx)
+      args:
+        # Lee las variables de tu archivo .env (si existe) y se las pasa al build
+        NEXT_PUBLIC_WEB3FORMS_KEY: ${NEXT_PUBLIC_WEB3FORMS_KEY:-}
+    image: portafolio-alejo:latest
+    container_name: portafolio-web
+    ports:
+      - "8080:80" # puerto_de_tu_PC:puerto_del_contenedor
+    restart: unless-stopped
+
+  dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: dev
+    container_name: portafolio-dev
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env.local
+        required: false
+    volumes:
+      # Monta tu carpeta dentro del contenedor → los cambios se ven sin reconstruir
+      - .:/app
+      # ...pero NO pises los node_modules del contenedor con los de Windows
+      - /app/node_modules
+      - /app/.next

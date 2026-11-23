@@ -1,0 +1,69 @@
+# =====================================================================
+# 🚀 PUBLICACIÓN AUTOMÁTICA EN GITHUB PAGES
+# =====================================================================
+# Cada vez que haces "git push" a la rama main, GitHub:
+#   1. Construye el proyecto USANDO NUESTRO DOCKERFILE (etapa "builder")
+#   2. Saca la carpeta /out del contenedor
+#   3. La publica en GitHub Pages
+#
+# Así, Docker no solo sirve en tu PC: también es lo que compila la versión publicada.
+# =====================================================================
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite ejecutarlo a mano desde la pestaña "Actions"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Calcular el basePath según el nombre del repositorio
+        id: ruta
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          # Si el repo se llama "usuario.github.io" la página vive en la raíz (sin basePath)
+          if [[ "$REPO" == *.github.io ]]; then echo "base=" >> "$GITHUB_OUTPUT";
+          else echo "base=/$REPO" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Compilar con Docker (etapa builder)
+        run: |
+          docker build --target builder \
+            --build-arg NEXT_PUBLIC_BASE_PATH="${{ steps.ruta.outputs.base }}" \
+            --build-arg NEXT_PUBLIC_WEB3FORMS_KEY="${{ secrets.WEB3FORMS_KEY }}" \
+            -t portafolio-builder .
+          # Creamos un contenedor (sin arrancarlo) solo para copiar la carpeta /out
+          docker create --name extraer portafolio-builder
+          docker cp extraer:/app/out ./out
+          docker rm extraer
+          # .nojekyll evita que GitHub ignore la carpeta _next
+          touch out/.nojekyll
+
+      - name: Subir el sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
