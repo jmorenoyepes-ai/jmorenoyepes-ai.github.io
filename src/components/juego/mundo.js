@@ -29,7 +29,7 @@ export const CARTELES = [
     x: 70,
     titulo: "¡Bienvenido a mi historia!",
     texto:
-      "Soy Alejo. Muévete con ← → (o A / D) y salta con ↑ o Espacio. Recoge las habilidades ⚽ y lee los carteles. Al final te espera un penal en el estadio.",
+      "Soy Alejo. Muévete con ← → (o A / D) y salta con ↑ o Espacio. Recoge los balones de habilidades y lee los carteles. Al final te espera un penal en el estadio.",
   },
   {
     x: 280,
@@ -46,7 +46,7 @@ export const CARTELES = [
     x: 690,
     titulo: "Tecnología ADSO · SENA",
     texto:
-      "Análisis y Desarrollo de Software: requisitos, bases de datos, UML, Scrum, backend y frontend. Un amigo me mostró lo que estudiaba... y me quedé. Etapa lectiva: ✔ completada.",
+      "Análisis y Desarrollo de Software: requisitos, bases de datos, UML, Scrum, backend y frontend. Un amigo me mostró lo que estudiaba... y me quedé. Etapa lectiva completada.",
   },
   {
     x: 960,
@@ -75,7 +75,7 @@ export const CARTELES = [
     x: 1990,
     final: true,
     titulo: "¡Llegaste al estadio!",
-    texto: "El estadio está lleno y la hinchada canta. Cobra el penal: si haces el gol, desbloqueas mi contacto. ⚽",
+    texto: "El estadio está lleno y la hinchada canta. Cobra el penal: si haces el gol, desbloqueas mi contacto.",
   },
 ];
 

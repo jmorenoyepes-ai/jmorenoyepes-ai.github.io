@@ -51,8 +51,8 @@ export default function AvatarCanvas() {
         {perfil.modeloAvatar ? <AvatarGLB url={ruta(perfil.modeloAvatar)} /> : <AvatarEstilizado />}
       </Suspense>
 
-      {/* Sombra suave en el piso */}
-      <ContactShadows position={[0, -1.25, 0]} opacity={0.6} scale={5} blur={2.5} far={2} color="#000" />
+      {/* Sombra suave en el piso (solo el avatar estilizado tiene piso visible) */}
+      {!perfil.modeloAvatar && <ContactShadows position={[0, -1.25, 0]} opacity={0.6} scale={5} blur={2.5} far={2} color="#000" />}
     </Canvas>
   );
 }

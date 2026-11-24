@@ -9,6 +9,9 @@
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import monograma from "@/assets/logo/monograma.png";
+import { Gamepad2, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 // Arreglo de enlaces → con .map() generamos un <a> por cada uno (ver abajo)
@@ -42,9 +45,15 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <a href="#inicio" className="group flex items-center gap-2 font-display text-xl font-bold">
-          <span className="relative grid h-8 w-8 place-items-center overflow-hidden rounded-lg bg-verde font-mono text-sm text-fondo">
-            AM
-          </span>
+          {/* Tu logo (monograma JA MY) */}
+          <Image
+            src={monograma}
+            alt="Logo de Juan Alejandro Moreno Yepes"
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 rounded-[10px] ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-105"
+          />
           <span>
             alejo<span className="text-verde transition-colors group-hover:text-white">.</span>
           </span>
@@ -68,14 +77,14 @@ export default function Navbar() {
             href="/jugar"
             className="hidden items-center gap-2 rounded-full border border-verde/40 bg-verde/10 px-4 py-2 text-sm font-semibold text-verde transition-colors hover:bg-verde hover:text-fondo sm:inline-flex"
           >
-            🎮 Jugar mi historia
+            <Gamepad2 size={17} /> Jugar mi historia
           </Link>
           <button
             onClick={() => setMenuAbierto(!menuAbierto)}
             className="grid h-10 w-10 place-items-center rounded-full border border-borde md:hidden"
             aria-label="Abrir menú"
           >
-            <span className="font-mono text-lg">{menuAbierto ? "✕" : "☰"}</span>
+            {menuAbierto ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>
@@ -98,7 +107,7 @@ export default function Navbar() {
             ))}
             <li>
               <Link href="/jugar" className="block px-6 py-4 font-semibold text-verde">
-                🎮 Jugar mi historia
+                <span className="inline-flex items-center gap-2"><Gamepad2 size={17} /> Jugar mi historia</span>
               </Link>
             </li>
           </motion.ul>

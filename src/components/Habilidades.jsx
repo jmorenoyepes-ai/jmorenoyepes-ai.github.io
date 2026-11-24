@@ -5,6 +5,15 @@ import TituloSeccion from "./ui/TituloSeccion";
 import Aparecer from "./ui/Aparecer";
 import CartaJugador from "./CartaJugador";
 import { habilidades, habilidadesBlandas } from "@/data/perfil";
+import { Check, Database, LayoutTemplate, Server, Wrench } from "lucide-react";
+
+// Cada grupo de perfil.js dice qué ícono usar; aquí traducimos el nombre al ícono real
+const ICONOS = {
+  servidor: <Server size={19} />,
+  datos: <Database size={19} />,
+  interfaz: <LayoutTemplate size={19} />,
+  herramientas: <Wrench size={19} />,
+};
 
 export default function Habilidades() {
   return (
@@ -28,7 +37,7 @@ export default function Habilidades() {
                 className="group rounded-2xl border border-borde bg-tarjeta/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-verde/40"
               >
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-verde/10 text-lg">{g.icono}</span>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-verde/10 text-verde">{ICONOS[g.icono]}</span>
                   <h3 className="font-display text-lg font-semibold">{g.grupo}</h3>
                 </div>
                 <ul className="flex flex-wrap gap-2">
@@ -52,7 +61,7 @@ export default function Habilidades() {
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-suave">
                 {habilidadesBlandas.map((h) => (
                   <span key={h}>
-                    <span className="text-verde">✓</span> {h}
+                    <Check size={15} className="inline -translate-y-px text-verde" /> {h}
                   </span>
                 ))}
               </div>

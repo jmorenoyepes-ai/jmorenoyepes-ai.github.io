@@ -14,7 +14,7 @@ Portafolio/
 │   │   ├── layout.js           ← "marco" común a todas las páginas (html, body, fuentes)
 │   │   ├── page.js             ← la página "/" (portafolio profesional)
 │   │   ├── globals.css         ← estilos globales + colores (Tailwind)
-│   │   ├── icon.svg            ← ícono de la pestaña del navegador
+│   │   ├── icon.png            ← ícono de la pestaña (tu logo); apple-icon.png para iPhone
 │   │   └── jugar/page.js       ← la página "/jugar" (modo carrera)
 │   │
 │   ├── components/             ← REACT: las piezas de la interfaz
@@ -236,6 +236,14 @@ HTML, CSS y JS listos, **sin necesitar un servidor Node encendido**. Esa carpeta
 
 **React Three Fiber en 30 segundos:** en vez de `new THREE.Mesh(...)` escribes `<mesh>`. El hook `useFrame`
 se ejecuta ~60 veces por segundo y ahí movemos la cabeza del avatar hacia el mouse.
+
+**El avatar (`AvatarEstilizado.jsx`):** es un muñeco armado con figuras básicas (esferas, cápsulas, cajas).
+Las partes que se mueven (cabeza, brazo, ojos) se guardan con `useRef` y se animan en `useFrame`.
+El panel de código y los símbolos que flotan están en `ElementosFlotantes.jsx`.
+
+**Opcional, modelo .glb (`AvatarGLB.jsx`):** si algún día quieres un modelo 3D realista (por ejemplo de Avaturn),
+guárdalo en `public/models/` y pon su ruta en `modeloAvatar` (en `perfil.js`). Ese componente baja los brazos,
+saluda y sigue el mouse moviendo los **huesos** del esqueleto con código (`apuntar()` y `girar()`).
 
 ---
 

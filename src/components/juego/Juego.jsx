@@ -166,8 +166,8 @@ export default function Juego() {
                 Intento {Math.min(penal.intento, 3)}/3 · Goles {penal.goles}
               </span>
             )}
-            <span className="rounded bg-black/60 px-3 py-2 text-verde">
-              ⚽ {recogidas}/{HABILIDADES.length}
+            <span className="flex items-center gap-2 rounded bg-black/60 px-3 py-2 text-verde">
+              <BalonPixel /> {recogidas}/{HABILIDADES.length}
             </span>
           </div>
         )}
@@ -274,20 +274,20 @@ export default function Juego() {
               <p className="mt-5 max-w-md font-pixel text-[9px] leading-loose text-white sm:text-[11px]">
                 {gano
                   ? `Terminaste mi historia con ${recogidas}/${HABILIDADES.length} habilidades. ¡Contacto desbloqueado!`
-                  : "El arquero ganó esta vez, pero igual puedes escribirme. 😉"}
+                  : "El arquero ganó esta vez, pero igual puedes escribirme."}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/#contacto"
                   className="rounded border-2 border-verde bg-verde px-5 py-3 font-pixel text-[10px] text-fondo hover:bg-white"
                 >
-                  ✉ Contactar a Alejo
+                  Contactar a Alejo
                 </Link>
                 <button
                   onClick={reiniciar}
                   className="rounded border-2 border-white/60 px-5 py-3 font-pixel text-[10px] text-white hover:border-verde hover:text-verde"
                 >
-                  ↺ Jugar otra vez
+                  Jugar otra vez
                 </button>
                 <Link
                   href="/"
@@ -330,5 +330,20 @@ function ControlesTactiles({ motor }) {
       </div>
       <div className="pointer-events-auto">{boton("saltar", "▲", "h-20 w-20 border-verde/70")}</div>
     </div>
+  );
+}
+
+/** Balón en pixel art (8x8) con SVG: "#" = píxel blanco, "X" = píxel negro, "." = vacío */
+const BALON = ["..####..", ".##XX##.", "#X#XX#X#", "##X##X##", "#X####X#", "##X##X##", ".##XX##.", "..####.."];
+
+function BalonPixel() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 8 8" aria-hidden shapeRendering="crispEdges">
+      {BALON.flatMap((fila, y) =>
+        [...fila].map((c, x) =>
+          c === "." ? null : <rect key={x + "-" + y} x={x} y={y} width="1" height="1" fill={c === "X" ? "#111" : "#fff"} />
+        )
+      )}
+    </svg>
   );
 }

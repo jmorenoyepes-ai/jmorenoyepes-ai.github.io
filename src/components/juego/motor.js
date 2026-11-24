@@ -584,7 +584,7 @@ export function crearJuego(canvas, eventos) {
     ctx.fillRect(c.x - 8, SUELO_Y - 21, 16, 1);
     if (!visto) {
       const sube = Math.sin(estado.t * 5) * 2;
-      texto(c.final ? "⚽" : "!", c.x, SUELO_Y - 46 + sube, "#ffe066", 8);
+      texto(c.final ? "★" : "!", c.x, SUELO_Y - 46 + sube, "#ffe066", 8);
     }
     texto(c.final ? "GOL" : "i", c.x, SUELO_Y - 29, "#2a1d12", 5);
   }

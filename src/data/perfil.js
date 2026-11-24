@@ -34,12 +34,11 @@ export const perfil = {
   pueblo: "Sabanalarga, Antioquia",
   correo: "jmorenoyepes@gmail.com",
   github: "https://github.com/jmorenoyepes-ai",
-  linkedin: "", // ← cuando crees tu LinkedIn, pega aquí el enlace y aparecerá solo
+  linkedin: "", // cuando crees tu LinkedIn, pega aquí el enlace y aparecerá solo
   disponible: "Aprendiz en etapa práctica · Tecnoparque SENA",
   fotos: { retrato },
-  // Avatar 3D: mientras sea null se muestra el avatar estilizado hecho con código.
-  // Cuando tengas tu modelo de Avaturn, guárdalo en /public/models/avatar.glb
-  // y cambia esto por: "/models/avatar.glb"
+  // Avatar 3D: null = el muñequito hecho con código (AvatarEstilizado.jsx).
+  // Para usar un modelo .glb, guárdalo en /public/models/ y pon aquí su ruta.
   modeloAvatar: null,
   valores: ["Dedicación", "Responsabilidad", "Compromiso", "Disciplina"],
   idiomas: [
@@ -77,22 +76,22 @@ export const cartaJugador = {
 export const habilidades = [
   {
     grupo: "Backend",
-    icono: "⚙️",
+    icono: "servidor",
     items: ["Python", "Django", "Django REST Framework", "Node.js", "Express", "APIs REST", "Swagger / OpenAPI"],
   },
   {
     grupo: "Bases de datos",
-    icono: "🗄️",
+    icono: "datos",
     items: ["SQL", "MySQL", "SQLite", "MongoDB", "Mongoose", "phpMyAdmin", "MySQL Workbench", "DBeaver"],
   },
   {
     grupo: "Frontend",
-    icono: "🎨",
+    icono: "interfaz",
     items: ["HTML", "CSS", "JavaScript", "Bootstrap", "EJS", "React", "Next.js"],
   },
   {
     grupo: "Herramientas",
-    icono: "🛠️",
+    icono: "herramientas",
     items: ["Git", "GitHub", "Docker", "Postman", "Figma", "Scrum"],
   },
 ];

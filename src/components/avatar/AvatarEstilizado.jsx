@@ -3,7 +3,7 @@
  * 🧑‍💻 AVATAR ESTILIZADO DE ALEJO — versión desarrollador (hecho 100% con código)
  * =====================================================================
  * Un muñeco 3D armado con figuras básicas (esferas, cápsulas, cajas):
- * pelo oscuro, gafas, hoodie oscuro con el logo </>, audífonos al cuello,
+ * pelo oscuro corto a los lados y con volumen arriba, hoodie oscuro con el logo </>, audífonos al cuello,
  * jean oscuro y tenis. A su lado flota un panel con código y unos símbolos
  * ({ }, </>, ;) que giran a su alrededor.
  *
@@ -21,89 +21,33 @@
  * (ver `modeloAvatar` en src/data/perfil.js).
  * =====================================================================
  */
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { mouseGlobal } from "./mouseGlobal";
+import ElementosFlotantes, { VERDE, pintarTexto, useTexturaCanvas } from "./ElementosFlotantes";
 
 // Colores del avatar
-const PIEL = "#d39a76";
+const PIEL = "#dba684";
+const PIEL_SOMBRA = "#c98f6c";
 const PELO = "#17110e";
+const PELO_RAPADO = "#2b221d"; // los lados cortos se ven un poco más claros
+
+// Mechones del frente: [x, y, z, inclinación, giro, tamaño]
+const MECHONES = [
+  [-0.14, 0.47, 0.13, -0.35, 0.35, 0.075],
+  [-0.06, 0.5, 0.16, -0.45, 0.12, 0.08],
+  [0.04, 0.505, 0.165, -0.45, -0.1, 0.08],
+  [0.13, 0.48, 0.13, -0.35, -0.35, 0.075],
+  [-0.1, 0.45, 0.2, -0.2, 0.25, 0.06],
+  [0.02, 0.465, 0.215, -0.2, -0.05, 0.062],
+  [0.0, 0.53, 0.06, -0.6, 0, 0.085],
+];
 const HOODIE = "#1c2a23";
 const HOODIE_OSCURO = "#14201a";
 const JEAN = "#1d2b3a";
-const VERDE = "#2ee67f";
 const BLANCO = "#eef3f0";
-
-/** Utilidad: dibuja en un canvas con la función `pintar` y lo vuelve textura */
-function useTexturaCanvas(ancho, alto, pintar) {
-  return useMemo(() => {
-    const c = document.createElement("canvas");
-    c.width = ancho;
-    c.height = alto;
-    pintar(c.getContext("2d"), ancho, alto);
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    return t;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-}
-
-/** Texto en un canvas transparente (para el logo del pecho y los símbolos flotantes) */
-function pintarTexto(texto, color, tam) {
-  return (ctx, w, h) => {
-    ctx.font = `700 ${tam}px "JetBrains Mono", ui-monospace, monospace`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = color;
-    ctx.fillText(texto, w / 2, h / 2);
-  };
-}
-
-/** Panel de "editor de código": líneas con colores de resaltado de sintaxis */
-function pintarCodigo(ctx, w, h) {
-  ctx.fillStyle = "rgba(6, 20, 13, 0.92)";
-  ctx.beginPath();
-  ctx.roundRect(0, 0, w, h, 28);
-  ctx.fill();
-  ctx.strokeStyle = "rgba(46, 230, 127, 0.55)";
-  ctx.lineWidth = 4;
-  ctx.stroke();
-  // Barra superior con 3 puntos
-  ["#4b5a52", "#4b5a52", VERDE].forEach((c, i) => {
-    ctx.fillStyle = c;
-    ctx.beginPath();
-    ctx.arc(34 + i * 30, 32, 9, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  // Cada línea es una lista de [texto, color]
-  const lineas = [
-    [["const ", "#7fd6ff"], ["api", BLANCO], [" = ", "#8aa397"], ["express", "#ffd27a"], ["();", "#8aa397"]],
-    [],
-    [["api", BLANCO], [".get(", "#8aa397"], ['"/proyectos"', "#ffd27a"], [", ", "#8aa397"], ["async", "#7fd6ff"]],
-    [["  (req, res) => {", "#8aa397"]],
-    [["  const ", "#7fd6ff"], ["datos", BLANCO], [" = ", "#8aa397"], ["await", "#7fd6ff"]],
-    [["    Proyecto", VERDE], [".find();", "#8aa397"]],
-    [["  res", BLANCO], [".json(", "#8aa397"], ["datos", BLANCO], [");", "#8aa397"]],
-    [["});", "#8aa397"]],
-  ];
-  ctx.font = '600 30px "JetBrains Mono", ui-monospace, monospace';
-  ctx.textBaseline = "top";
-  lineas.forEach((partes, n) => {
-    ctx.fillStyle = "#3b4d44";
-    ctx.fillText(String(n + 1), 26, 74 + n * 42);
-    let x = 70;
-    partes.forEach(([txt, color]) => {
-      ctx.fillStyle = color;
-      ctx.fillText(txt, x, 74 + n * 42);
-      x += ctx.measureText(txt).width;
-    });
-  });
-}
 
 export default function AvatarEstilizado() {
   const raiz = useRef();
@@ -113,8 +57,6 @@ export default function AvatarEstilizado() {
   const brazoSaludo = useRef();
   const antebrazoSaludo = useRef();
   const brazoOtro = useRef();
-  const panel = useRef();
-  const simbolos = useRef();
   const anillo = useRef();
   // Hasta qué segundo debe estar saludando (empieza saludando al cargar)
   const saludarHasta = useRef(2.8);
@@ -123,10 +65,6 @@ export default function AvatarEstilizado() {
   const proximoParpadeo = useRef(2);
 
   const texLogo = useTexturaCanvas(256, 128, pintarTexto("</>", VERDE, 84));
-  const texCodigo = useTexturaCanvas(640, 420, pintarCodigo);
-  const texLlaves = useTexturaCanvas(128, 128, pintarTexto("{ }", VERDE, 64));
-  const texEtiqueta = useTexturaCanvas(128, 128, pintarTexto("</>", "#9ff5c4", 52));
-  const texPuntoComa = useTexturaCanvas(128, 128, pintarTexto(";", "#ffd27a", 80));
 
   // Se ejecuta en cada frame. state.clock.elapsedTime = segundos desde que empezó.
   useFrame((state, delta) => {
@@ -170,12 +108,6 @@ export default function AvatarEstilizado() {
     // El otro brazo se balancea un poquito
     brazoOtro.current.rotation.z = -0.14 + Math.sin(t * 2.2) * 0.03;
 
-    // Panel de código: flota y se inclina un poco con el mouse
-    panel.current.position.y = 0.42 + Math.sin(t * 1.1 + 1) * 0.05;
-    panel.current.rotation.y = THREE.MathUtils.lerp(panel.current.rotation.y, 0.45 + mouseGlobal.x * 0.15, suave * 0.4);
-
-    // Los símbolos giran alrededor del avatar
-    simbolos.current.rotation.y = t * 0.35;
     // El anillo de la plataforma gira despacio
     anillo.current.rotation.z = -t * 0.3;
   });
@@ -187,24 +119,7 @@ export default function AvatarEstilizado() {
 
   return (
     <>
-      {/* ---------- Panel de código flotante (detrás, a la izquierda) ---------- */}
-      <mesh ref={panel} position={[-0.72, 0.42, -0.55]} rotation={[0, 0.45, 0]}>
-        <planeGeometry args={[0.92, 0.6]} />
-        <meshBasicMaterial map={texCodigo} transparent toneMapped={false} />
-      </mesh>
-
-      {/* ---------- Símbolos que orbitan (sprites: siempre miran a la cámara) ---------- */}
-      <group ref={simbolos} position={[0, 0, 0]}>
-        {[
-          [texLlaves, 0, 0.75, 0.32],
-          [texEtiqueta, 2.1, 0.05, 0.3],
-          [texPuntoComa, 4.2, -0.6, 0.26],
-        ].map(([tex, angulo, y, tam], i) => (
-          <sprite key={i} position={[Math.cos(angulo) * 0.95, y, Math.sin(angulo) * 0.95]} scale={[tam, tam, 1]}>
-            <spriteMaterial map={tex} transparent toneMapped={false} />
-          </sprite>
-        ))}
-      </group>
+      <ElementosFlotantes />
 
       <group
         ref={raiz}
@@ -306,83 +221,69 @@ export default function AvatarEstilizado() {
 
         {/* ---------- Cabeza (gira hacia el mouse) ---------- */}
         <group ref={cabeza} position={[0, 0.36, 0]}>
-          <mesh position={[0, 0.27, 0]} scale={[1, 1.1, 1]}>
+          {/* Cara: un poco ovalada (más alta que ancha) */}
+          <mesh position={[0, 0.27, 0]} scale={[0.95, 1.15, 1]}>
             <sphereGeometry args={[0.27, 32, 32]} />
             <meshStandardMaterial color={PIEL} roughness={0.6} />
           </mesh>
-          {/* Pelo: casquete superior + flequillo */}
-          <mesh position={[0, 0.31, -0.015]} rotation={[-0.35, 0, 0]} scale={[1, 1.05, 1]}>
-            <sphereGeometry args={[0.29, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52]} />
-            <meshStandardMaterial color={PELO} roughness={0.9} side={THREE.DoubleSide} />
+
+          {/* ---- Pelo: corto a los lados (degradado) y con volumen arriba ---- */}
+          {/* Lados y nuca rapados: una capa delgada de color más claro */}
+          <mesh position={[0, 0.3, -0.02]} rotation={[-0.45, 0, 0]} scale={[0.97, 1.13, 1.02]}>
+            <sphereGeometry args={[0.274, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
+            <meshStandardMaterial color={PELO_RAPADO} roughness={1} side={THREE.DoubleSide} />
           </mesh>
-          {[-0.12, -0.04, 0.05, 0.13].map((x, i) => (
-            <mesh key={i} position={[x, 0.5, 0.18]} rotation={[0.9, 0, (i - 1.5) * -0.25]}>
-              <capsuleGeometry args={[0.045, 0.1, 4, 8]} />
-              <meshStandardMaterial color={PELO} roughness={0.9} />
+          {/* Volumen de arriba: un óvalo aplanado */}
+          <mesh position={[0, 0.475, 0.0]} scale={[0.92, 0.44, 1.02]}>
+            <sphereGeometry args={[0.25, 32, 16]} />
+            <meshStandardMaterial color={PELO} roughness={0.85} />
+          </mesh>
+          {/* Mechones al frente, peinados hacia arriba y un poco hacia adelante */}
+          {MECHONES.map(([x, y, z, rx, rz, r], i) => (
+            <mesh key={i} position={[x, y, z]} rotation={[rx, 0, rz]} scale={[1.15, 0.6, 1.3]}>
+              <sphereGeometry args={[r, 14, 10]} />
+              <meshStandardMaterial color={PELO} roughness={0.85} />
             </mesh>
           ))}
+
           {/* Orejas */}
           {[-1, 1].map((lado) => (
-            <mesh key={lado} position={[lado * 0.265, 0.26, 0]} scale={[0.6, 1, 0.8]}>
+            <mesh key={lado} position={[lado * 0.255, 0.26, 0]} scale={[0.6, 1, 0.8]}>
               <sphereGeometry args={[0.055, 12, 12]} />
               <meshStandardMaterial color={PIEL} />
             </mesh>
           ))}
-          {/* Ojos (se escalan en Y para parpadear) */}
-          <group ref={ojos} position={[0, 0.29, 0.245]}>
+          {/* Ojos almendrados (se escalan en Y para parpadear) */}
+          <group ref={ojos} position={[0, 0.29, 0.243]}>
             {[-1, 1].map((lado) => (
-              <group key={lado} position={[lado * 0.09, 0, 0]}>
-                <mesh>
+              <group key={lado} position={[lado * 0.088, 0, 0]}>
+                <mesh scale={[1.2, 0.85, 0.7]}>
                   <sphereGeometry args={[0.03, 16, 16]} />
                   <meshStandardMaterial color="#120c09" roughness={0.2} />
                 </mesh>
-                <mesh position={[0.01, 0.012, 0.024]}>
+                <mesh position={[0.01, 0.009, 0.02]}>
                   <sphereGeometry args={[0.008, 8, 8]} />
                   <meshBasicMaterial color="white" />
                 </mesh>
               </group>
             ))}
           </group>
-          {/* Gafas: dos marcos redondos + puente + patas */}
-          <group position={[0, 0.29, 0.285]}>
-            {[-1, 1].map((lado) => (
-              <group key={lado}>
-                <mesh position={[lado * 0.09, 0, 0]}>
-                  <torusGeometry args={[0.058, 0.009, 8, 28]} />
-                  <meshStandardMaterial color="#0b0d0c" metalness={0.6} roughness={0.3} />
-                </mesh>
-                {/* Vidrio con un leve reflejo verde */}
-                <mesh position={[lado * 0.09, 0, -0.002]}>
-                  <circleGeometry args={[0.055, 24]} />
-                  <meshStandardMaterial color="#9ff5c4" transparent opacity={0.12} metalness={0.9} roughness={0.05} />
-                </mesh>
-                <mesh position={[lado * 0.2, 0.005, -0.13]} rotation={[0, lado * 0.25, 0]}>
-                  <boxGeometry args={[0.008, 0.01, 0.24]} />
-                  <meshStandardMaterial color="#0b0d0c" />
-                </mesh>
-              </group>
-            ))}
-            <mesh position={[0, 0.01, 0]}>
-              <boxGeometry args={[0.06, 0.01, 0.01]} />
-              <meshStandardMaterial color="#0b0d0c" />
-            </mesh>
-          </group>
-          {/* Cejas */}
+          {/* Cejas gruesas y rectas */}
           {[-1, 1].map((lado) => (
-            <mesh key={lado} position={[lado * 0.09, 0.375, 0.25]} rotation={[0, 0, lado * -0.08]}>
-              <boxGeometry args={[0.09, 0.02, 0.02]} />
+            <mesh key={lado} position={[lado * 0.09, 0.355, 0.252]} rotation={[0.15, lado * 0.15, lado * -0.06]}>
+              <boxGeometry args={[0.1, 0.028, 0.02]} />
               <meshStandardMaterial color={PELO} />
             </mesh>
           ))}
           {/* Nariz */}
-          <mesh position={[0, 0.225, 0.275]}>
-            <sphereGeometry args={[0.026, 12, 12]} />
-            <meshStandardMaterial color="#c48764" />
+          <mesh position={[0, 0.225, 0.272]} scale={[0.9, 1.15, 1]}>
+            <sphereGeometry args={[0.028, 12, 12]} />
+            <meshStandardMaterial color={PIEL_SOMBRA} />
           </mesh>
-          {/* Sonrisa */}
-          <mesh position={[0, 0.165, 0.255]} rotation={[0.2, 0, Math.PI]}>
-            <torusGeometry args={[0.045, 0.009, 8, 20, Math.PI]} />
-            <meshStandardMaterial color="#5a2a1e" />
+          {/* Sonrisa leve, con la boca cerrada */}
+          <mesh position={[0, 0.162, 0.258]} rotation={[0.25, 0, Math.PI * 1.2]}>
+            <torusGeometry args={[0.042, 0.008, 8, 20, Math.PI * 0.6]} />
+            <meshStandardMaterial color="#7a3d2c" />
           </mesh>
         </group>
 

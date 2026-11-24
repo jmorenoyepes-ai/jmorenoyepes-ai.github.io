@@ -4,14 +4,15 @@
  * interacción propia. Las animaciones vienen de <Aparecer>, que sí es de cliente.
  * Next.js permite mezclar los dos tipos sin problema.
  */
+import { Gamepad2, Goal, House } from "lucide-react";
 import TituloSeccion from "./ui/TituloSeccion";
 import Aparecer from "./ui/Aparecer";
 import { perfil } from "@/data/perfil";
 
 const gustos = [
-  { icono: "⚽", titulo: "Fútbol", texto: "Jugarlo, verlo e ir al estadio de vez en cuando." },
-  { icono: "🎮", titulo: "Videojuegos", texto: "Por eso este portafolio tiene un modo carrera." },
-  { icono: "🏡", titulo: "Mi pueblo", texto: "Cada vez que puedo, vuelvo a Sabanalarga." },
+  { icono: <Goal size={22} />, titulo: "Fútbol", texto: "Jugarlo, verlo e ir al estadio de vez en cuando." },
+  { icono: <Gamepad2 size={22} />, titulo: "Videojuegos", texto: "Por eso este portafolio tiene un modo carrera." },
+  { icono: <House size={22} />, titulo: "Mi pueblo", texto: "Cada vez que puedo, vuelvo a Sabanalarga." },
 ];
 
 /**
@@ -106,7 +107,7 @@ export default function SobreMi() {
                 retraso={0.4 + i * 0.1}
                 className="group rounded-2xl border border-borde bg-tarjeta/60 p-5 transition-colors hover:border-verde/40"
               >
-                <span className="inline-block text-2xl transition-transform duration-300 group-hover:scale-125">{g.icono}</span>
+                <span className="inline-block text-verde transition-transform duration-300 group-hover:scale-125">{g.icono}</span>
                 <p className="mt-3 font-display font-semibold">{g.titulo}</p>
                 <p className="mt-1 text-sm text-suave">{g.texto}</p>
               </Aparecer>

@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { Gamepad2, MapPin } from "lucide-react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
 import BotonMagnetico from "./ui/BotonMagnetico";
 import { perfil } from "@/data/perfil";
@@ -104,7 +105,7 @@ export default function Hero() {
                 className="relative z-10 min-w-0 flex-1 px-5 py-8 sm:px-8 md:py-10"
               >
                 <motion.p variants={hijo} className="font-mono text-sm text-suave/70">
-                  <Escribir texto="// Hola, soy Alejo 👋" retraso={600} />
+                  <Escribir texto="// Hola, soy Alejo" retraso={600} />
                 </motion.p>
 
                 <motion.h1
@@ -149,7 +150,7 @@ export default function Hero() {
                     href="/jugar"
                     className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-verde transition-colors hover:text-white"
                   >
-                    🎮 Jugar mi historia
+                    <Gamepad2 size={18} strokeWidth={2} /> Jugar mi historia
                   </Link>
                 </motion.div>
               </motion.div>
@@ -166,7 +167,7 @@ export default function Hero() {
               <div className="absolute inset-0 bg-[linear-gradient(rgba(46,230,127,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(46,230,127,0.07)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
               <div className="absolute inset-[18%] rounded-full bg-verde/15 blur-[90px]" />
               <AvatarCanvas />
-              <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] text-suave/60">
+              <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] text-suave/60">
                 mueve el mouse · haz clic para saludar
               </p>
             </motion.div>
@@ -181,7 +182,9 @@ export default function Hero() {
               </span>
               {perfil.disponible}
             </span>
-            <span className="ml-auto hidden sm:inline">📍 {perfil.ciudad}</span>
+            <span className="ml-auto hidden items-center gap-1.5 sm:inline-flex">
+              <MapPin size={12} /> {perfil.ciudad}
+            </span>
             <span className="hidden md:inline">JavaScript · UTF-8</span>
           </div>
         </div>

@@ -16,6 +16,8 @@ import { AnimatePresence, motion } from "motion/react";
 import TituloSeccion from "./ui/TituloSeccion";
 import Aparecer from "./ui/Aparecer";
 import { perfil } from "@/data/perfil";
+import { Mail, MapPin } from "lucide-react";
+import { IconoGithub, IconoLinkedin } from "./ui/IconosMarca";
 
 // process.env.NEXT_PUBLIC_... se reemplaza por su valor real AL COMPILAR
 const CLAVE_WEB3FORMS = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
@@ -66,10 +68,10 @@ export default function Contacto() {
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <Aparecer className="space-y-4">
-            <CanalContacto icono="✉️" titulo="Correo" valor={perfil.correo} href={`mailto:${perfil.correo}`} />
-            <CanalContacto icono="🐙" titulo="GitHub" valor="jmorenoyepes-ai" href={perfil.github} />
-            {perfil.linkedin && <CanalContacto icono="💼" titulo="LinkedIn" valor="Ver perfil" href={perfil.linkedin} />}
-            <CanalContacto icono="📍" titulo="Ubicación" valor={perfil.ciudad} />
+            <CanalContacto icono={<Mail size={20} />} titulo="Correo" valor={perfil.correo} href={`mailto:${perfil.correo}`} />
+            <CanalContacto icono={<IconoGithub size={20} />} titulo="GitHub" valor="jmorenoyepes-ai" href={perfil.github} />
+            {perfil.linkedin && <CanalContacto icono={<IconoLinkedin size={20} />} titulo="LinkedIn" valor="Ver perfil" href={perfil.linkedin} />}
+            <CanalContacto icono={<MapPin size={20} />} titulo="Ubicación" valor={perfil.ciudad} />
           </Aparecer>
 
           <Aparecer retraso={0.1}>
@@ -147,7 +149,7 @@ function CanalContacto({ icono, titulo, valor, href }) {
       rel="noopener noreferrer"
       className="group flex items-center gap-4 rounded-2xl border border-borde bg-tarjeta/60 p-5 transition-colors hover:border-verde/40"
     >
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-verde/10 text-xl">{icono}</span>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-verde/10 text-verde">{icono}</span>
       <span className="min-w-0">
         <span className="block font-mono text-xs uppercase tracking-wider text-suave">{titulo}</span>
         <span className="block truncate text-texto transition-colors group-hover:text-verde">{valor}</span>

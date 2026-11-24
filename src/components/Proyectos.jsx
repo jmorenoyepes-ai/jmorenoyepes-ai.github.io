@@ -7,6 +7,7 @@
  */
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { ArrowUpRight, Hammer, Star } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import TituloSeccion from "./ui/TituloSeccion";
 import Aparecer from "./ui/Aparecer";
@@ -39,7 +40,7 @@ export default function Proyectos() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-mono text-sm text-suave transition-colors hover:text-verde"
           >
-            Ver todo en GitHub ↗
+            Ver todo en GitHub <ArrowUpRight size={15} />
           </a>
         </Aparecer>
       </div>
@@ -115,7 +116,7 @@ function ProyectoDestacado({ p }) {
         {/* Información */}
         <div className="flex flex-col p-6 sm:p-10">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-verde px-3 py-1 font-mono text-[11px] font-semibold text-fondo">★ Destacado</span>
+            <span className="rounded-full bg-verde px-3 py-1 font-mono text-[11px] font-semibold text-fondo"><Star size={11} className="mr-1 inline -translate-y-px fill-current" />Destacado</span>
             <span className="rounded-full border border-borde px-3 py-1 font-mono text-[11px] text-suave">{p.tipo}</span>
             <span className="font-mono text-[11px] text-suave">{p.anio}</span>
           </div>
@@ -145,7 +146,7 @@ function ProyectoDestacado({ p }) {
                 rel="noopener noreferrer"
                 className="rounded-full bg-verde px-5 py-2.5 text-sm font-semibold text-fondo transition-colors hover:bg-white"
               >
-                Ver en vivo ↗
+                Ver en vivo <ArrowUpRight size={15} className="inline" />
               </a>
             )}
             <a
@@ -186,7 +187,7 @@ function TarjetaProyecto({ p, retraso }) {
               p.enDesarrollo ? "bg-ambar/15 text-ambar" : "border border-borde text-suave"
             }`}
           >
-            {p.enDesarrollo ? "🚧 " : ""}
+            {p.enDesarrollo && <Hammer size={11} className="mr-1 inline -translate-y-px" />}
             {p.tipo}
           </span>
           <span className="font-mono text-[11px] text-suave">{p.anio}</span>
@@ -203,11 +204,11 @@ function TarjetaProyecto({ p, retraso }) {
         </div>
         <div className="relative mt-6 flex gap-4 text-sm font-semibold">
           <a href={p.enlaces.codigo} target="_blank" rel="noopener noreferrer" className="text-texto hover:text-verde">
-            Código ↗
+            <span className="inline-flex items-center gap-1">Código <ArrowUpRight size={14} /></span>
           </a>
           {p.enlaces.extra && (
             <a href={p.enlaces.extra.url} target="_blank" rel="noopener noreferrer" className="text-suave hover:text-verde">
-              {p.enlaces.extra.texto} ↗
+              <span className="inline-flex items-center gap-1">{p.enlaces.extra.texto} <ArrowUpRight size={14} /></span>
             </a>
           )}
         </div>
