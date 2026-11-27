@@ -47,8 +47,8 @@ export const perfil = {
   ],
   // Textos de la sección "Sobre mí" (cada string es un párrafo)
   sobreMi: [
-    "Soy Alejo, desarrollador de software de Sabanalarga, Antioquia, y hoy vivo en Medellín. Me formé como Tecnólogo en Análisis y Desarrollo de Software en el SENA, donde aprendí a construir aplicaciones completas: desde el análisis de requisitos y el diseño de la base de datos hasta el despliegue.",
-    "Lo que más disfruto es el backend: modelar datos, crear APIs y lograr que la lógica funcione bien detrás de cámaras. Antes del código empecé con el hardware, armando, reparando y formateando computadores en la media técnica.",
+    "Soy Alejo, el de Sabanalarga Antioquia que llegó a la ciudad de Medellín buscando cumplir un sueño como Desarrollador de Software. Me formé como Tecnólogo en Análisis y Desarrollo de Software en el SENA, donde aprendí a construir aplicaciones completas: desde el análisis de requisitos y el diseño de la base de datos hasta el despliegue.",
+    "En el desarrollo de software lo que más disfruto es el backend,  en donde puedo modelar datos, crear APIs y lograr que la lógica funcione bien detrás de cámaras. Antes del código empecé con el hardware, armando, reparando y formateando computadores en la media técnica.",
     "Hoy hago mis prácticas en Tecnoparque SENA, desarrollando software para proyectos reales. Soy de pocas palabras, pero me tomo en serio cada tarea que asumo.",
   ],
 };
@@ -90,6 +90,11 @@ export const habilidades = [
     items: ["HTML", "CSS", "JavaScript", "Bootstrap", "EJS", "React", "Next.js"],
   },
   {
+    grupo: "Móvil",
+    icono: "movil",
+    items: ["Flutter", "Dart", "Apps Android / iOS"],
+  },
+  {
     grupo: "Herramientas",
     icono: "herramientas",
     items: ["Git", "GitHub", "Docker", "Postman", "Figma", "Scrum"],
@@ -119,12 +124,20 @@ export const trayectoria = [
     actual: true,
   },
   {
+    periodo: "2026",
+    titulo: "Curso complementario en Bases de Datos",
+    lugar: "SENA",
+    descripcion:
+      "Curso complementario realizado durante mi formación como tecnólogo, para reforzar el diseño, el modelado y la consulta de bases de datos.",
+    etiquetas: ["SQL", "Modelado de datos"],
+  },
+  {
     periodo: "2025 · 2026",
     titulo: "Tecnólogo en Análisis y Desarrollo de Software",
     lugar: "SENA · Itagüí",
     descripcion:
-      "Etapa lectiva completada. Análisis de requisitos (IEEE 830), diseño de bases de datos, UML, metodologías ágiles (Scrum), desarrollo backend y frontend, pruebas y despliegue. Proyecto final: INTSHOT.",
-    etiquetas: ["Python", "Django", "JavaScript", "SQL", "Scrum"],
+      "Etapa lectiva completada. Análisis de requisitos (IEEE 830), diseño de bases de datos, UML, metodologías ágiles (Scrum), desarrollo backend, frontend y móvil con Flutter, pruebas y despliegue. Proyecto final: INTSHOT (web y app móvil).",
+    etiquetas: ["Python", "Django", "JavaScript", "Flutter", "SQL", "Scrum"],
   },
   {
     periodo: "2023",
@@ -154,10 +167,11 @@ export const proyectos = [
       "Dashboard con ventas, valor del inventario y stock bajo",
       "Movimientos de inventario automáticos (entradas y salidas)",
       "API REST documentada con Swagger y ReDoc",
+      "App móvil desarrollada en Flutter",
       "Envío de correos y recuperación de contraseña",
       "Documentación completa: ERS IEEE 830, UML, MER, manuales y pruebas",
     ],
-    tecnologias: ["Python", "Django", "Django REST Framework", "drf-spectacular", "SQLite / MySQL", "JavaScript"],
+    tecnologias: ["Python", "Django", "Django REST Framework", "drf-spectacular", "SQLite / MySQL", "JavaScript", "Flutter"],
     imagenes: [
       { src: intshotDashboard, alt: "Panel de control de INTSHOT con indicadores y gráficas" },
       { src: intshotInicio, alt: "Página de inicio pública de INTSHOT" },

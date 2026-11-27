@@ -5,15 +5,20 @@ import TituloSeccion from "./ui/TituloSeccion";
 import Aparecer from "./ui/Aparecer";
 import CartaJugador from "./CartaJugador";
 import { habilidades, habilidadesBlandas } from "@/data/perfil";
-import { Check, Database, LayoutTemplate, Server, Wrench } from "lucide-react";
+import { Check, Database, LayoutTemplate, Server, Smartphone, Wrench } from "lucide-react";
 
 // Cada grupo de perfil.js dice qué ícono usar; aquí traducimos el nombre al ícono real
 const ICONOS = {
   servidor: <Server size={19} />,
   datos: <Database size={19} />,
   interfaz: <LayoutTemplate size={19} />,
+  movil: <Smartphone size={19} />,
   herramientas: <Wrench size={19} />,
 };
+
+// Si hay un número IMPAR de grupos, la tarjeta de habilidades blandas ocupa
+// solo una columna para llenar el espacio que queda libre en la cuadrícula.
+const blandasAncho = habilidades.length % 2 === 0 ? "sm:col-span-2" : "";
 
 export default function Habilidades() {
   return (
@@ -53,7 +58,7 @@ export default function Habilidades() {
               </Aparecer>
             ))}
 
-            <Aparecer retraso={0.35} className="rounded-2xl border border-dashed border-verde/30 p-6 sm:col-span-2">
+            <Aparecer retraso={0.35} className={`rounded-2xl border border-dashed border-verde/30 p-6 ${blandasAncho}`}>
               <h3 className="mb-3 font-display text-lg font-semibold">
                 Habilidades blandas <span className="text-verde">·</span>{" "}
                 <span className="font-sans text-sm font-normal text-suave">lo que llevo al equipo</span>
