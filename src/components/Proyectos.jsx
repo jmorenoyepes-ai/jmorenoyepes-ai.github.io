@@ -1,8 +1,8 @@
 "use client";
 /**
  * 💼 PROYECTOS
- * - El proyecto destacado (INTSHOT) se muestra grande, con una galería de capturas
- *   dentro de un "navegador" falso que cambia de imagen sola cada 4 segundos.
+ * - Los proyectos destacados (KANCHA e INTSHOT) se muestran grandes, con una galería de
+ *   capturas dentro de un "navegador" falso que cambia de imagen sola cada 4 segundos.
  * - Los demás van en una cuadrícula de tarjetas con un brillo que sigue al mouse.
  */
 import { useEffect, useState } from "react";
@@ -14,8 +14,8 @@ import Aparecer from "./ui/Aparecer";
 import { proyectos } from "@/data/perfil";
 
 export default function Proyectos() {
-  // .find() devuelve el primer elemento que cumple la condición; .filter() todos los que la cumplen
-  const destacado = proyectos.find((p) => p.destacado);
+  // .filter() devuelve todos los elementos que cumplen la condición
+  const destacados = proyectos.filter((p) => p.destacado);
   const otros = proyectos.filter((p) => !p.destacado);
 
   return (
@@ -25,7 +25,11 @@ export default function Proyectos() {
           Proyectos de formación y personales donde puse en práctica lo que aprendí.
         </TituloSeccion>
 
-        {destacado && <ProyectoDestacado p={destacado} />}
+        <div className="space-y-8">
+          {destacados.map((p) => (
+            <ProyectoDestacado key={p.id} p={p} />
+          ))}
+        </div>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {otros.map((p, i) => (
@@ -75,7 +79,7 @@ function ProyectoDestacado({ p }) {
               <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
               <span className="h-2.5 w-2.5 rounded-full bg-verde/70" />
               <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-0.5 font-mono text-[11px] text-suave">
-                intshot.pythonanywhere.com
+                {p.dominio}
               </span>
             </div>
             <div className="relative aspect-[16/10]">
@@ -116,7 +120,7 @@ function ProyectoDestacado({ p }) {
         {/* Información */}
         <div className="flex flex-col p-6 sm:p-10">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-verde px-3 py-1 font-mono text-[11px] font-semibold text-fondo"><Star size={11} className="mr-1 inline -translate-y-px fill-current" />Destacado</span>
+            <span className="rounded-full bg-verde px-3 py-1 font-mono text-[11px] font-semibold text-fondo"><Star size={11} className="mr-1 inline -translate-y-px fill-current" />{p.etiqueta ?? "Destacado"}</span>
             <span className="rounded-full border border-borde px-3 py-1 font-mono text-[11px] text-suave">{p.tipo}</span>
             <span className="font-mono text-[11px] text-suave">{p.anio}</span>
           </div>

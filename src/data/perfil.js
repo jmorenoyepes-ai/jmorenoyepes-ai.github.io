@@ -23,6 +23,9 @@ import intshotProductos from "@/assets/proyectos/intshot/productos.png";
 import intshotCatalogo from "@/assets/proyectos/intshot/catalogo.png";
 import intshotDetalle from "@/assets/proyectos/intshot/detalle.png";
 import intshotMovimientos from "@/assets/proyectos/intshot/movimientos.png";
+import kanchaInicio from "@/assets/proyectos/kancha/inicio.webp";
+import kanchaTienda from "@/assets/proyectos/kancha/tienda.webp";
+import kanchaPersonaliza from "@/assets/proyectos/kancha/personaliza.webp";
 
 export const perfil = {
   nombre: "Juan Alejandro Moreno Yepes",
@@ -150,9 +153,40 @@ export const trayectoria = [
 ];
 
 /**
- * 💼 Proyectos. El que tiene `destacado: true` aparece grande, con galería.
+ * 💼 Proyectos. Los que tienen `destacado: true` aparecen grandes, con galería
+ * (en el orden de este arreglo). `dominio` es lo que se ve en la barra del navegador falso.
  */
 export const proyectos = [
+  {
+    id: "kancha",
+    nombre: "KANCHA",
+    subtitulo: "Tienda online de fútbol con productos en 3D",
+    destacado: true,
+    etiqueta: "Más reciente",
+    anio: "2026",
+    tipo: "Proyecto personal",
+    dominio: "kancha-iota.vercel.app",
+    descripcion:
+      "E-commerce full stack de una marca de fútbol colombiana: catálogo, carrito, cuentas, panel de administración y pasarela de pago simulada. Los productos se ven y se giran en 3D, la camiseta se diseña en vivo y dos minijuegos regalan cupones de descuento reales.",
+    puntos: [
+      "Productos en 3D con Three.js y personalizador de camisetas en vivo",
+      "Carrito, checkout con pasarela simulada (tarjeta, PSE, Nequi) y cupones",
+      "Autenticación con JWT, roles y panel de administración",
+      "PostgreSQL con Prisma (15 tablas) y validación con Zod en cliente y servidor",
+      "API pública /api/v1 pensada para la app móvil",
+      "Pruebas con Vitest, Docker Compose y despliegue en Vercel + Supabase",
+    ],
+    tecnologias: ["Next.js 16", "React 19", "TypeScript", "Three.js", "GSAP", "PostgreSQL", "Prisma", "Zod", "Docker"],
+    imagenes: [
+      { src: kanchaInicio, alt: "Página de inicio de KANCHA con la cancha en 3D" },
+      { src: kanchaTienda, alt: "Tienda de KANCHA con camisetas renderizadas en 3D" },
+      { src: kanchaPersonaliza, alt: "Personalizador de camisetas de KANCHA" },
+    ],
+    enlaces: {
+      demo: "https://kancha-iota.vercel.app",
+      codigo: "https://github.com/jmorenoyepes-ai/Kancha",
+    },
+  },
   {
     id: "intshot",
     nombre: "INTSHOT",
@@ -160,6 +194,7 @@ export const proyectos = [
     destacado: true,
     anio: "2026",
     tipo: "Proyecto formativo SENA",
+    dominio: "intshot.pythonanywhere.com",
     descripcion:
       "Plataforma web para empresas textiles: controla insumos, prendas, compras a proveedores, pedidos de clientes, pagos y contabilidad. Tiene un panel administrativo con indicadores y una tienda con catálogo y carrito para los clientes.",
     puntos: [
